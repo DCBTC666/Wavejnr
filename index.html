@@ -402,6 +402,25 @@ footer{
     padding-right: 1.75rem;
   }
 }
+/* === SCROLL REVEAL (PRO & SUBTLE) === */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slight delay for cards (nice stagger) */
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.16s; }
+.reveal.delay-3 { transition-delay: 0.24s; }
 
 </style>
 </head>
@@ -456,7 +475,16 @@ footer{
     <div class="section-title">About me</div>
     <p class="section-desc">Sound, visuals and fashion from one creative universe.</p>
     <div class="card" style="margin-top:1.4rem">
-      I’m <strong style="color:var(--accent)">Wave Jnr</strong>, a crypto-native creative focused on sound, visuals and wearable ideas.
+      I’m <strong style="color:var(--accent)">Wave Jnr</strong>, a Web3 Growth Strategist, content creator, and community builder, actively exploring modern marketing strategies within the Web3 space, with nearly a year of hands-on experience.
+
+I help emerging projects scale their brand, strengthen engagement, and build real culture — not empty hype.
+
+My work blends content strategy, AI-driven design, and strategic storytelling, while continuously experimenting with new marketing angles, formats, and growth loops to give projects a stronger voice on X and across every platform they operate on.
+
+I’ve worked with brands across NFTs, DeFi, AI, gaming, and meme coins — improving visibility, activating communities, onboarding new users, and attracting real investors.
+
+If your project needs energy, structure, direction, or creative depth
+I deliver.
     </div>
   </div>
 </section>
@@ -590,22 +618,22 @@ const works={
   {
     title: "Wave.Jnr",
     meta: "Private",
-    img: "img5.jpg"
+    img: "img9.jpg"
   },
   {
     title: "Wave.Jnr",
     meta: "Private",
-    img: "img6.jpg"
+    img: "img10.jpg"
   },
   {
     title: "Wave.Jnr",
     meta: "Private",
-    img: "img7.jpg"
+    img: "img11.jpg"
   },
   {
     title: "Wave.Jnr",
     meta: "Private",
-    img: "img8.jpg"
+    img: "img12.jpg"
   },
 ],
 
@@ -705,9 +733,42 @@ function render(type){
     grid.appendChild(d);
   });
 }
+/* === SCROLL REVEAL LOGIC === */
+
+const revealElements = document.querySelectorAll(
+  "section, .work, .card, .tip-card"
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.15
+  }
+);
+
+revealElements.forEach((el, index) => {
+  el.classList.add("reveal");
+
+  // Add stagger to cards
+  if (el.classList.contains("work")) {
+    el.classList.add(`delay-${(index % 3) + 1}`);
+  }
+
+  revealObserver.observe(el);
+});
 
 </script>
 
 </body>
 </html>
+
+
+
 
