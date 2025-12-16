@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wave Jnr — Creative Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#050608;
+  --card:#0b0f14;
+  --soft:#111827;
+  --text:#f9fafb;
+  --muted:#9ca3af;
+  --accent:#00ff9d;
+  --accent-soft:rgba(0,255,157,.15);
+  --border:rgba(148,163,184,.35);
+  --radius:1rem;
+  --shadow:0 18px 40px rgba(0,0,0,.85);
+  --transition:.25s ease;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(0,255,157,.08), transparent 45%),
+    radial-gradient(circle at bottom, rgba(37,99,235,.08), transparent 45%),
+    var(--bg);
+  color:var(--text);
+}
+
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+.container{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+section{padding:4rem 0}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,6,8,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 0;
+}
+.logo{
+  display:flex;gap:.4rem;align-items:center;font-weight:600;
+}
+.logo span:first-child{
+  color:var(--accent);
+  font-family:monospace;
+  text-shadow:0 0 12px rgba(0,255,157,.8);
+}
+.nav-links{
+  display:none;gap:1rem;
+}
+.nav-links a{
+  font-size:.75rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:.4rem .7rem;
+  border-radius:999px;
+  transition:var(--transition);
+}
+.nav-links a:hover{
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.menu-btn{
+  background:none;border:none;color:var(--text);font-size:1.4rem;
+}
+@media(min-width:768px){
+  .nav-links{display:flex}
+  .menu-btn{display:none}
+}
+
+/* HERO */
+.hero-card{
+  background:
+    linear-gradient(to top,rgba(5,6,8,.9),rgba(5,6,8,.2)),
+    url("") center/cover no-repeat;
+  border:1px solid var(--border);
+  border-radius:1.4rem;
+  padding:3rem 2.2rem;
+  box-shadow:var(--shadow);
+}
+.hero-card h1{
+  font-size:clamp(2.2rem,4vw,3rem);
+  letter-spacing:-.04em;
+}
+.hero-card h1 span{
+  color:var(--accent);
+  text-shadow:0 0 16px rgba(0,255,157,.9);
+}
+.hero-card p{
+  margin-top:.8rem;
+  max-width:36rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+.btn-primary{
+  margin-top:1.6rem;
+  padding:.6rem 1.2rem;
+  border-radius:999px;
+  border:1px solid var(--accent);
+  background:var(--card);
+  color:var(--accent);
+  font-size:.75rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:var(--transition);
+  box-shadow:0 0 18px rgba(0,255,157,.6);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 28px rgba(0,255,157,.9);
+}
+
+/* SECTION HEADERS */
+.section-label{
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.section-title{
+  margin-top:.35rem;
+  font-size:1.4rem;
+  font-weight:600;
+}
+.section-desc{
+  margin-top:.5rem;
+  font-size:.88rem;
+  color:var(--muted);
+  max-width:30rem;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.6rem;
+  box-shadow:var(--shadow);
+}
+
+/* WORKS */
+.tabs{
+  display:inline-flex;
+  background:var(--soft);
+  border-radius:999px;
+  padding:.25rem;
+  border:1px solid var(--border);
+  margin:1.5rem 0;
+}
+.tabs button{
+  background:none;border:none;
+  padding:.4rem 1rem;
+  font-size:.75rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-radius:999px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.tabs button.active{
+  background:var(--accent-soft);
+  color:var(--accent);
+  text-shadow:0 0 10px rgba(0,255,157,.8);
+}
+.grid {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.work{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.1rem;
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.work:hover{transform:translateY(-4px)}
+.work img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+
+.work-title{font-weight:600;font-size:.95rem}
+.work-meta{font-size:.75rem;color:var(--muted);margin-top:.25rem}
+audio{width:100%;margin-top:.5rem}
+
+/* TIP */
+.tip-card{
+  margin-top:1.6rem;
+  background:
+    radial-gradient(circle at top left, rgba(0,255,157,.08), transparent 45%),
+    #020617;
+  border:1px solid var(--border);
+  border-radius:1.2rem;
+  padding:2rem;
+  display:grid;
+  gap:1.6rem;
+}
+.sol-address{
+  display:none;
+  padding:.7rem .8rem;
+  border-radius:.7rem;
+  background:#050814;
+  border:1px solid var(--border);
+  font-family:monospace;
+  font-size:.82rem;
+  word-break:break-all;
+}
+.sol-address.visible{display:block}
+.btn-outline{
+  padding:.45rem .9rem;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(15,23,42,.9);
+  font-size:.75rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--muted);
+  cursor:pointer;
+  transition:var(--transition);
+}
+.btn-outline:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+  box-shadow:0 0 16px rgba(0,255,157,.6);
+}
+
+/* FOOTER */
+footer{
+  background:#020409;
+  border-top:1px solid var(--border);
+  padding:3.5rem 0 2rem;
+}
+.footer-grid{
+  display:grid;
+  gap:2.2rem;
+}
+@media(min-width:820px){
+  .footer-grid{grid-template-columns:1.2fr 1fr}
+}
+.footer-bottom{
+  margin-top:2rem;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  font-size:.75rem;
+  color:var(--muted);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:1.2rem;
+  left:50%;
+  transform:translateX(-50%);
+  background:#020617;
+  border:1px solid var(--border);
+  padding:.6rem 1rem;
+  border-radius:999px;
+  font-size:.78rem;
+  display:flex;
+  gap:.4rem;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s ease;
+}
+.toast.show{opacity:1}
+/* === SOCIAL ICONS (IMPROVED) === */
+
+.social-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Hover = premium feedback */
+.social-pill:hover {
+  transform: translateY(-3px) scale(1.05);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(0, 255, 157, 0.08);
+  box-shadow: 0 0 18px rgba(0, 255, 157, 0.6);
+}
+
+/* Active (tap) */
+.social-pill:active {
+  transform: translateY(-1px) scale(1.02);
+}
+/* === MOBILE NAV (FIXED & POLISHED) === */
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 9, 0.65);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 40;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 64px; /* header height */
+  left: 0;
+  right: 0;
+  background: rgba(5, 6, 8, 0.98);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-120%);
+  transition: transform 0.28s ease;
+  z-index: 50;
+  padding: 1.2rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 15px;
+}
+
+.mobile-nav a {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  transition: color 0.2s ease;
+}
+
+.mobile-nav a:hover {
+  color: var(--accent);
+}
+
+.mobile-nav.active {
+  transform: translateY(0);
+}
+
+/* Hide mobile nav on desktop */
+@media (min-width: 768px) {
+  .mobile-nav,
+  .nav-overlay {
+    display: none;
+  }
+}
+/* Better header spacing on mobile */
+@media (max-width: 768px) {
+  header .container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+  <!-- Mobile Nav Overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero">Home</a>
+  <a href="#bio">Bio</a>
+  <a href="#works">Works</a>
+  <a href="#tip">Tip</a>
+  <a href="#contact">Contact</a>
+</div>
+
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span>&lt;/&gt;</span><span>Wave Jnr</span></div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#bio">Bio</a>
+      <a href="#works">Works</a>
+      <a href="#tip">Tip</a>
+      <a href="#contact">Contact</a>
+    </div>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+</header>
+
+<main>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-card">
+      <h1>Hi, I’m <span>Wave Jnr</span></h1>
+      <p>I create music, visuals and streetwear inspired by crypto culture and late-night cities.</p>
+      <button class="btn-primary" onclick="document.getElementById('works').scrollIntoView({behavior:'smooth'})">
+        Explore my work
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="bio">
+  <div class="container">
+    <div class="section-label">Bio</div>
+    <div class="section-title">About me</div>
+    <p class="section-desc">Sound, visuals and fashion from one creative universe.</p>
+    <div class="card" style="margin-top:1.4rem">
+      I’m <strong style="color:var(--accent)">Wave Jnr</strong>, a crypto-native creative focused on sound, visuals and wearable ideas.
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="container">
+    <div class="section-label">Works</div>
+    <div class="section-title">Music · Photos · Clothing</div>
+
+    <div class="tabs">
+      <button class="active" data-tab="music">Music</button>
+      <button data-tab="photos">Photos</button>
+      <button data-tab="clothing">Clothing</button>
+    </div>
+
+    <div class="grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<section id="tip">
+  <div class="container">
+    <div class="section-label">Tip</div>
+    <div class="section-title" style="color:var(--accent)">Support the art on Solana</div>
+
+    <div class="tip-card">
+      <p>Support the work directly on-chain using SOL.</p>
+
+      <div>
+        <div class="section-label">Solana address</div>
+        <div id="sol-address" class="sol-address">
+          36wgUFDYEdiuWjB7FkDxW8VzwD1yqQPbiCPc5QCjzEhM
+        </div>
+
+        <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn-outline" onclick="toggleSol()">Show address</button>
+          <button class="btn-outline" onclick="copySol()">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="container">
+ <div class="footer-grid">
+  <!-- LEFT -->
+  <div>
+    <h2 class="footer-title" style="color: #00ff9d;">Connect with me</h2>
+    <p class="footer-text" >
+      Collaborations, bookings, clothing orders or creative ideas —
+      reach out through any channel below.
+    </p>
+  </div>
+
+  <div>
+  <div class="social-group-title">Direct</div>
+  <div class="social-row" style="margin-bottom:1.2rem;">
+    <a
+      class="social-pill"
+      href="mailto:adebayodimeji33@gmail.com"
+      aria-label="Email"
+    >
+      <i class="fa-regular fa-envelope"></i>
+    </a>
+
+    <a
+      class="social-pill"
+      href="https://wa.me/+2349058498919"
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <div class="social-group-title">Socials</div>
+  <div class="social-row">
+
+    <a class="social-pill" href="https://x.com/wave_jnr" aria-label="X / Twitter">
+      <i class="fa-brands fa-x-twitter"></i>
+    </a>
+    <a class="social-pill" href="https://t.me/wavejnr" aria-label="Telegram">
+      <i class="fa-brands fa-telegram"></i>
+    </a>
+  
+  </div>
+</div>
+
+
+
+    <div class="footer-bottom" style="align-items: center; justify-content: center;">
+      <span>&copy; <span id="year"></span> Wave Jnr</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check" style="color:var(--accent)"></i>
+  <span id="toast-text">Copied</span>
+</div>
+
+<script>
+const works={
+  music: [
+  {
+    title: "Echos of Atlantus",
+    meta: "Single · 2025",
+    audio: "ech.mp3"
+  },
+  {
+    title: "Love on Chain",
+    meta: "Single · 2025",
+    audio: "heart.mp3"
+  },
+  {
+    title: "Heart on Replay",
+    meta: "Single · 2025",
+    audio: "love.mp3"
+  },
+    {
+    title: "SSWEB5",
+    meta: "Instrumental · 2025",
+    audio: "loss.mp3"
+  }
+],
+
+  photos: [
+  {
+    title: "Wave.Jnr",
+    meta: "Private",
+    img: "img5.jpg"
+  },
+  {
+    title: "Wave.Jnr",
+    meta: "Private",
+    img: "img6.jpg"
+  },
+  {
+    title: "Wave.Jnr",
+    meta: "Private",
+    img: "img7.jpg"
+  },
+  {
+    title: "Wave.Jnr",
+    meta: "Private",
+    img: "img8.jpg"
+  },
+],
+
+  clothing: [
+  {
+    title: "Wave Brand",
+    meta: "available",
+    img: "img1.jpg"
+  },
+  {
+    title: "Wave Brand",
+    meta: "available",
+    img: "img2.jpg"
+  },
+  {
+    title: "Wave Brand",
+    meta: "available",
+    img: "img3.jpg"
+  },
+    {
+    title: "Wave Brand",
+    meta: "available",
+    img: "img4.jpg"
+  },
+],
+
+};
+
+const grid=document.getElementById("worksGrid");
+document.querySelectorAll(".tabs button").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    render(btn.dataset.tab);
+  };
+});
+
+function render(type){
+  grid.innerHTML="";
+  works[type].forEach(i=>{
+    const d=document.createElement("div");
+    d.className="work";
+    d.innerHTML=`
+      ${i.img?`<img src="${i.img}">`:""}
+      <div class="work-title">${i.title}</div>
+      <div class="work-meta">${i.meta}</div>
+      ${i.audio?`<audio controls src="${i.audio}"></audio>`:""}
+    `;
+    grid.appendChild(d);
+  });
+}
+render("music");
+
+const sol=document.getElementById("sol-address");
+function toggleSol(){sol.classList.toggle("visible")}
+async function copySol(){
+  await navigator.clipboard.writeText(sol.textContent.trim());
+  showToast("Address copied");
+}
+function showToast(t){
+  const toast=document.getElementById("toast");
+  document.getElementById("toast-text").textContent=t;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2200);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+const navOverlay = document.getElementById("navOverlay");
+
+menuBtn.addEventListener("click", () => {
+  mobileNav.classList.toggle("active");
+  navOverlay.classList.toggle("active");
+});
+
+navOverlay.addEventListener("click", closeMobileNav);
+
+mobileNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMobileNav);
+});
+
+function closeMobileNav() {
+  mobileNav.classList.remove("active");
+  navOverlay.classList.remove("active");
+}
+function render(type){
+  grid.innerHTML = "";
+  works[type].forEach(i=>{
+    const d = document.createElement("div");
+    d.className = "work";
+    d.innerHTML = `
+      ${i.img ? `<img src="${i.img}" alt="">` : ""}
+      <div class="work-title">${i.title}</div>
+      <div class="work-meta">${i.meta}</div>
+      ${i.audio ? `<audio controls src="${i.audio}"></audio>` : ""}
+    `;
+    grid.appendChild(d);
+  });
+}
+
+</script>
+
+</body>
+</html>
+
